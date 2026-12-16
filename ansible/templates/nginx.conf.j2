@@ -1,4 +1,5 @@
 upstream notes {
+    zone notes 64k;
 {% for host in groups['web'] %}
     server {{ host }}:8000;
 {% endfor %}

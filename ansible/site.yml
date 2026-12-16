@@ -36,6 +36,15 @@
         line: "host all all 0.0.0.0/0 scram-sha-256"
       notify: Restart PostgreSQL
 
+    - name: Start PostgreSQL
+      ansible.builtin.service:
+        name: postgresql
+        state: started
+        enabled: true
+
+    - name: Apply the new configuration before creating the user
+      ansible.builtin.meta: flush_handlers
+
     - name: Create the database user
       community.postgresql.postgresql_user:
         name: "{{ db_user }}"
